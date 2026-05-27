@@ -4,7 +4,8 @@ require_once "settings.php";
 
 $conn = mysqli_connect($host, $user, $pwd, $sql_db);
 
-if (!$conn) {
+if (!$conn) 
+    {
     die("Connection failed: " . mysqli_connect_error());
 }
 
@@ -23,7 +24,8 @@ if (!$conn) {
 
 <?php
 
-if (isset($_GET['model'])) {
+if (isset($_GET['model'])) 
+    {
 
     $model = mysqli_real_escape_string($conn, $_GET['model']);
 
@@ -31,7 +33,8 @@ if (isset($_GET['model'])) {
 
     $result = mysqli_query($conn, $sql);
 
-    if (mysqli_num_rows($result) > 0) {
+    if (mysqli_num_rows($result) > 0) 
+        {
 
         echo "<table border='1' cellpadding='5'>";
 
@@ -43,7 +46,8 @@ if (isset($_GET['model'])) {
         echo "<th>Year</th>";
         echo "</tr>";
 
-        while ($row = mysqli_fetch_assoc($result)) {
+        while ($row = mysqli_fetch_assoc($result)) 
+            {
 
             echo "<tr>";
 
@@ -58,12 +62,14 @@ if (isset($_GET['model'])) {
 
         echo "</table>";
 
-    } else {
+    } else
+    {
 
         echo "🚫 No matching cars found.";
     }
 
-} else {
+} else 
+{
 
     echo "Please enter a model to search.";
 }

@@ -3,7 +3,8 @@ require_once "settings.php";
 
 $dbconn = mysqli_connect($host, $user, $pwd, $sql_db);
 
-if (!$dbconn) {
+if (!$dbconn) 
+    {
     die("<p>Unable to connect to the database.</p>");
 }
 
@@ -18,17 +19,20 @@ $result = mysqli_query($dbconn, $query);
     <title>Cars List</title>
 
     <style>
-        table {
+        table 
+        {
             border-collapse: collapse;
             width: 80%;
         }
 
-        th, td {
+        th, td 
+        {
             border: 1px solid black;
             padding: 8px;
         }
 
-        th {
+        th 
+        {
             background-color: lightgray;
         }
     </style>
@@ -40,7 +44,8 @@ $result = mysqli_query($dbconn, $query);
 
 <?php
 
-if ($result && mysqli_num_rows($result) > 0) {
+if ($result && mysqli_num_rows($result) > 0) 
+    {
 
     echo "<table>";
 
@@ -52,7 +57,8 @@ if ($result && mysqli_num_rows($result) > 0) {
     echo "<th>Year</th>";
     echo "</tr>";
 
-    while ($row = mysqli_fetch_assoc($result)) {
+    while ($row = mysqli_fetch_assoc($result)) 
+        {
 
         echo "<tr>";
         echo "<td>" . $row['car_id'] . "</td>";
@@ -65,7 +71,8 @@ if ($result && mysqli_num_rows($result) > 0) {
 
     echo "</table>";
 
-} else {
+} else 
+{
 
     echo "<p>There are no cars to display.</p>";
 }
